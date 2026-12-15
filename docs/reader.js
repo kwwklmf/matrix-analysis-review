@@ -10,9 +10,15 @@ function splitRow(nodes) {
   let group = [];
   let depth = 0;
   for (const node of nodes) {
-    const op = node.localName === "mo" ? node.textContent : "";
+    // A sign after a closing absolute-value bar can be emitted as an identifier.
+    const op = node.localName === "mo" || (node.localName === "mi" && /^[+−]$/.test(node.textContent))
+      ? node.textContent : "";
     const space = node.localName === "mspace";
-    if (depth === 0 && (space || /^(=|≤|≥|≠|⇔|→|⊆|∈|\+|−)$/.test(op)) && group.length) {
+    const boundary = depth === 0 && (space || /^(=|:=|≤|≥|≠|⇔|→|⊆|∈|\+|−)$/.test(op));
+    // Permit a long polynomial or set definition to continue on the next line.
+    const inner = depth === 1 && (op === "+" ||
+      (space && group.length && group[group.length - 1].textContent === ":"));
+    if ((boundary || inner) && group.length) {
       groups.push(group);
       group = [];
     }
@@ -93,6 +99,18 @@ if (window.ResizeObserver) new ResizeObserver(resize).observe(reader);
 else window.addEventListener('resize', resize);
 resize();
 if (document.fonts) document.fonts.ready.then(scheduleReflow);
+
+const answersButton = reader.querySelector('#toggle-answers');
+if (answersButton) {
+  const answers = [...reader.querySelectorAll('.answer')];
+  answersButton.hidden = false;
+  answersButton.addEventListener('click', () => {
+    const hide = !answers[0].hidden;
+    answers.forEach(el => el.hidden = hide);
+    answersButton.textContent = hide ? '显示解答' : '隐藏解答';
+    if (!hide) scheduleReflow();
+  });
+}
 
 for (const toggle of reader.querySelectorAll('button.all')) {
   const proofs = [...toggle.closest('section').querySelectorAll('.proof')];

@@ -36,6 +36,8 @@ strong {font-weight:700}
 .choices a {font-weight:600;padding:.66rem 1.2rem;gap:.55rem;border:1px solid var(--key);border-radius:.42rem;flex:1}
 .choices a span {font-weight:650}
 .choices b {margin-left:auto;font-weight:500}
+.home .choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.choices .paper-link {background:var(--faint);border-color:var(--line)}
 .primary {background:var(--key);color:white}
 .secondary {color:var(--key)}
 .lecture-row,.gridhead {display:grid;grid-template-columns:minmax(0,1fr) 12% 12% 16%;text-align:center;align-items:stretch}
@@ -97,6 +99,33 @@ article:last-child {border-bottom:0}
 .exercises .up a:first-child {margin-right:auto;overflow-wrap:anywhere}
 .exercises .up a:not(:first-child) {white-space:nowrap}
 .question {margin:1.1em 0}
+.exam .reader {max-width:48rem}
+.exam .lead,.exercises .lead {align-items:center}
+.exam .intro,.exercises .intro {margin:0}
+#toggle-answers {font-size:.95em;line-height:1.25;border:0;background:none;color:var(--key);margin-left:auto;padding:.55em 0 .55em .25em}
+.prompt-label,.answer-label {color:var(--key);font-size:.95em}
+.prompt {margin:.75em 0 1.2em;border-left:2px solid var(--key);padding-left:1em}
+.prompt p,.answer p,.prompt ul {margin:.42em 0}
+.prompt ul {padding-left:1.2em}
+.prompt li::marker {color:var(--key)}
+.prompt .prompt-label {display:block}
+.exam .answer {margin:1em 0}
+.exam .steps {padding:.6em 0 .2em}
+.exam .steps + .steps {border-top:1px solid var(--line);padding-top:1.6em}
+.exam .steps h3 {font-size:1.25em}
+.exam article {padding-top:.1em;border:none}
+.exam article h2 {margin:.8em 0 .45em;padding-top:.6em}
+.exam .up {margin:.8em 0;flex-wrap:wrap}
+.exam .parts {margin:.65em 0}
+.exam .parts a {min-width:2.2em;padding:.12em .65em}
+.exam .local a {padding:.3em .75em}
+.exam .score,.exam .paper-info {color:var(--muted);font-size:.95em}
+.exam .score {margin-bottom:.5em}
+.exam .paper-info {margin:.48em 0 1em}
+.exam .part-intro {margin:1.2em 0 .1em;padding-top:.65em;border-top:2px solid var(--key)}
+.exam .part-intro + article h2 {border-top:none;margin-top:.15em}
+.exam .correction {padding:.65em .75em;background:#fdf6e8;border-left:2px solid #b2751b}
+.exam .correction strong {color:#824700}
 .steps h2 {font-size:1.18rem;padding:.8em 0 0;margin:1.4em 0 .55em;border-top:1px solid var(--line)}
 ol {padding-left:1.65em;margin:.65em 0}
 li {padding-left:.24em}
@@ -144,8 +173,13 @@ p:has(> math[display="block"]:only-child),p:has(> .wrapped-display:only-child) {
   .local a,.jump a {padding:.2em .6em;min-width:2.4em}
   .extras {gap:1em}
 }
+@media(max-width:760px) {
+  .home .choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home .choices a {padding-inline:.7em}
+  .exam .lead {gap:.5em}
+}
 @media print {
-  header,.up,.turn,.choices,.jump,.parts,.all,.local,.toc,.search {display:none}
+  header,.up,.turn,.choices,.jump,.parts,.all,.local,.toc,.search,#toggle-answers {display:none}
   .reader {width:100%;font-size:10pt}
   h2,h3,h4 {break-after:avoid}
 }

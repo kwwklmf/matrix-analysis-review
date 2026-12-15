@@ -16,6 +16,8 @@ p,.proof p,.question {margin:.19rem 0}
 .kicker,.meta {font-size:.65rem;margin:.08rem 0 .26rem;letter-spacing:0}
 .intro {font-size:.65rem;margin:.18rem 0 .42rem}
 .home .intro {display:none}
+.home .choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+.home .choices a {padding:.25rem .05rem}
 .choices,.local,.jump,.parts,.search {gap:.25rem;margin:.35rem 0}
 .choices a,.choices .primary {flex:1;justify-content:center;padding:.25rem .05rem;min-height:1.75rem;border-radius:.2rem}
 .lecture-row,.gridhead {grid-template-columns:100%}
@@ -45,6 +47,20 @@ article,article+article {padding:.01rem 0 0}
 .exercises .steps h3 {font-size:.81rem;padding-top:.3rem}
 .exercises .up {margin-top:.28rem}
 .exercises .up a:first-child {flex-basis:100%}
+.exercises .lead,.exam .lead {gap:.35em}
+.exercises .intro,.exam .intro {display:none}
+#toggle-answers {font-size:1em;min-height:1.7rem;padding:.12em 0}
+.prompt {margin:.35em 0 .45em;padding-left:.28rem;border-width:1px}
+.prompt p,.answer p,.prompt ul {margin:.23em 0}
+.exam .local {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.exam .local a {padding:.1em;gap:.3em}
+.exam .steps h3 {font-size:1.15em;margin:.35em 0}
+.exam .steps,.exam .steps + .steps {padding:.22em 0}
+.exam article h2 {font-size:1.28em;margin:.4em 0 .2em;padding-top:.3em}
+.exam .answer,.exam .up,.exam .parts {margin:.32em 0}
+.exam .correction {padding:.3em .4em}
+.exam .parts a {padding:.1em;min-width:1.65rem}
+.exam .part-intro {margin-top:.65em;padding-top:.4em}
 ol {margin:.3rem 0;padding-left:1.1rem}
 li {padding-left:0}
 li+li {margin-top:.22rem}
