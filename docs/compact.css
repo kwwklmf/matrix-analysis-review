@@ -41,6 +41,10 @@ article,article+article {padding:.01rem 0 0}
 .row small {display:none}
 .search input,.search select {width:100%;flex:1 1 100%;min-height:1.75rem}
 .numbers {grid-template-columns:repeat(5,1fr)}
+.exercises article,.exercises article+article {padding:.42rem 0 .24rem}
+.exercises .steps h3 {font-size:.81rem;padding-top:.3rem}
+.exercises .up {margin-top:.28rem}
+.exercises .up a:first-child {flex-basis:100%}
 ol {margin:.3rem 0;padding-left:1.1rem}
 li {padding-left:0}
 li+li {margin-top:.22rem}

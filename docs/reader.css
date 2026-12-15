@@ -18,7 +18,7 @@ header {position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid 
 .brand svg,a[aria-current],.num,.kicker,.lecno,.meta strong,.topic span,.rel,.extras,.up,.turn,.arrow,.local b,.proof summary,.all {color:var(--key)}
 .bar a[aria-current] {font-weight:720}
 .reader {padding:2.5rem 0 5rem;font-size:.875rem;line-height:1.85}
-.lecture .reader,.exercise .reader {max-width:48rem}
+.lecture .reader,.exercise .reader,.exercises .reader {max-width:48rem}
 h1,h2,h3,h4,p,li,summary,.topic,.links a,.row {overflow-wrap:anywhere}
 h1 {font:700 clamp(1.8rem,4vw,2.65rem)/1.25 var(--book);letter-spacing:-.024em;margin:0 0 1.05rem}
 h2 {font-size:1.45rem;line-height:1.35;border-top:2px solid var(--ink);padding-top:1rem;margin:2.25rem 0 1.1rem}
@@ -89,6 +89,13 @@ article:last-child {border-bottom:0}
 .note {color:var(--muted);margin:1.5em 0 .25em}
 .numbers {display:grid;grid-template-columns:repeat(10,1fr)}
 .numbers a {min-width:0;padding:0;font-variant-numeric:tabular-nums}
+.exercises .lead {gap:.65em;flex-wrap:wrap}
+.exercises article h2 {margin:0;padding:0;border:0}
+.exercises article h2 small {font:500 .64em var(--mono);color:var(--muted)}
+.exercises .steps h3 {font-size:1.18em;padding-top:.75em;border-top:1px solid var(--line)}
+.exercises .up {flex-wrap:wrap;row-gap:0;margin-top:1em}
+.exercises .up a:first-child {margin-right:auto;overflow-wrap:anywhere}
+.exercises .up a:not(:first-child) {white-space:nowrap}
 .question {margin:1.1em 0}
 .steps h2 {font-size:1.18rem;padding:.8em 0 0;margin:1.4em 0 .55em;border-top:1px solid var(--line)}
 ol {padding-left:1.65em;margin:.65em 0}
