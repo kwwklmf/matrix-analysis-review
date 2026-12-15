@@ -94,12 +94,13 @@ else window.addEventListener('resize', resize);
 resize();
 if (document.fonts) document.fonts.ready.then(scheduleReflow);
 
-const proofs = [...reader.querySelectorAll('.proof')];
-const toggle = reader.querySelector('button.all');
-function updateProofs() {
-  if (toggle) toggle.textContent = proofs.some(d=>d.open) ? '收起全部证明' : '展开全部证明';
-}
-if (toggle) {
+for (const toggle of reader.querySelectorAll('button.all')) {
+  const proofs = [...toggle.closest('section').querySelectorAll('.proof')];
+  const updateProofs = () => {
+    toggle.textContent = (proofs.some(d=>d.open) ? '收起' : '展开') + toggle.dataset.caption;
+  };
+  proofs.forEach(el=>el.addEventListener('toggle',updateProofs));
+  updateProofs();
   toggle.hidden = false;
   toggle.addEventListener('click',()=>{
     const show = !proofs.some(d=>d.open);
@@ -109,7 +110,6 @@ if (toggle) {
 }
 for(const el of reader.querySelectorAll('.proof,.hint')){
   el.addEventListener('toggle',()=>{
-    updateProofs();
     if(el.open) scheduleReflow();
   });
 }
