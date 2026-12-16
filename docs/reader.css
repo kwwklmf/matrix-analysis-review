@@ -110,6 +110,11 @@ article:last-child {border-bottom:0}
 .prompt li::marker {color:var(--key)}
 .prompt .prompt-label {display:block}
 .exam .answer {margin:1em 0}
+.exam .proof {margin:.5em 0 0;border:0;padding:0}
+.exam .proof summary {min-height:1.7rem;font-size:.95em}
+.exam .proof summary b {font-weight:600}
+.exam .proof[open] summary b:first-child,.exam .proof:not([open]) summary b:last-child {display:none}
+.exam .proof[open] {border-top:1px solid var(--line)}
 .exam .steps {padding:.6em 0 .2em}
 .exam .steps + .steps {border-top:1px solid var(--line);padding-top:1.6em}
 .exam .steps h3 {font-size:1.25em}

@@ -73,6 +73,7 @@ function reflow() {
   for (const [math, outer] of wrapped) outer.replaceWith(math);
   wrapped.clear();
   const wide = equations.filter(math => {
+    if (math.closest("details:not([open]),[hidden]")) return false;
     const parent = math.closest("p, td, th, li, h3") || reader;
     const style = getComputedStyle(parent);
     const available = parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
