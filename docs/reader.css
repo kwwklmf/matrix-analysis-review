@@ -37,6 +37,8 @@ strong {font-weight:700}
 .choices a span {font-weight:650}
 .choices b {margin-left:auto;font-weight:500}
 .home .choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.home .guide-link {grid-column:1/-1}
+.home .choices .guide-link span {display:inline;font-weight:450;color:var(--muted);font-size:.93em}
 .choices .paper-link {background:var(--faint);border-color:var(--line)}
 .primary {background:var(--key);color:white}
 .secondary {color:var(--key)}
@@ -131,6 +133,23 @@ article:last-child {border-bottom:0}
 .exam .part-intro + article h2 {border-top:none;margin-top:.15em}
 .exam .correction {padding:.65em .75em;background:#fdf6e8;border-left:2px solid #b2751b}
 .exam .correction strong {color:#824700}
+.strategy .reader {max-width:46rem}
+.strategy .local {display:grid;grid-template-columns:repeat(6,1fr)}
+.strategy .local a {padding:.25em;font-weight:600;color:var(--key)}
+.strategy section:first-of-type h2 {margin-top:1.1em}
+.strategy section>h3,.strategy h4 {margin-top:1.4em}
+.strategy h4 {font-size:1.12em;color:var(--key)}
+.strategy article {padding:1.1em 0 .45em}
+.strategy .parts a {font-size:.95em}
+.strategy :is(p,li) a {color:var(--key);text-decoration:underline;text-underline-offset:.19em;text-decoration-thickness:1px}
+.strategy :is(#lookup,#tools) ul {list-style:none;padding:0;margin:.25em 0 .7em}
+.strategy :is(#lookup,#tools) li {border-bottom:1px solid var(--line);padding:.6em 0;margin:0}
+.strategy :is(#lookup,#tools) li strong {color:var(--key)}
+.strategy .english,.strategy #english p {border-left:2px solid var(--key);padding-left:.85em;margin:.25em 0 .6em}
+.strategy .hint {color:var(--ink);margin:.6em 0;padding:.15em .85em;background:var(--faint)}
+.strategy .hint summary {color:var(--key);font-weight:650}
+.strategy .hint[open] {padding-bottom:.45em}
+.strategy :is(h2,h3,h4) {overflow-wrap:anywhere}
 .steps h2 {font-size:1.18rem;padding:.8em 0 0;margin:1.4em 0 .55em;border-top:1px solid var(--line)}
 ol {padding-left:1.65em;margin:.65em 0}
 li {padding-left:.24em}
@@ -154,6 +173,7 @@ p:has(> math[display="block"]:only-child),p:has(> .wrapped-display:only-child) {
   .primary:hover {background:#004a3d}
 }
 @media(max-width:640px) {
+  .strategy .local {grid-template-columns:repeat(3,1fr)}
   html {scroll-padding-top:3.65rem}
   .reader,.bar {width:calc(100% - 2rem)}
   .bar,.bar nav {min-height:3rem}

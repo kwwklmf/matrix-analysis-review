@@ -18,6 +18,16 @@ p,.proof p,.question {margin:.19rem 0}
 .home .intro {display:none}
 .home .choices {grid-template-columns:repeat(2,minmax(0,1fr))}
 .home .choices a {padding:.25rem .05rem}
+.home .choices .guide-link span {font-size:1em}
+.strategy .local {grid-template-columns:repeat(2,1fr);gap:.22rem}
+.strategy .local a,.strategy .parts a {padding:.12em .18em;font-size:1em}
+.strategy h2,.strategy section:first-of-type h2 {font-size:1.23em;padding-top:.42em;margin:.56em 0 .38em}
+.strategy section>h3,.strategy h4 {margin-top:.85em}
+.strategy article {padding:.25em 0 .15em}
+.strategy :is(#lookup,#tools) li {padding:.4em 0}
+.strategy :is(#lookup,#tools) li strong {display:block;margin-bottom:.15em}
+.strategy .english,.strategy #english p {padding-left:.45em}
+.strategy .hint {padding:.08em .42em}
 .choices,.local,.jump,.parts,.search {gap:.25rem;margin:.35rem 0}
 .choices a,.choices .primary {flex:1;justify-content:center;padding:.25rem .05rem;min-height:1.75rem;border-radius:.2rem}
 .lecture-row,.gridhead {grid-template-columns:100%}
